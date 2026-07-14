@@ -1,0 +1,155 @@
+{% extends 'todo_app/base.html' %}
+
+{% block title %}My Profile | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in py-4">
+  <h1 class="fw-bold mb-4" style="color: var(--text-main);">Account Profile</h1>
+  
+  <div class="row g-4">
+    <!-- Left Column: User details and edit form -->
+    <div class="col-lg-8">
+      <div class="card card-custom border-0 p-4 shadow-sm mb-4">
+        <div class="card-body">
+          <h4 class="fw-bold mb-4" style="color: var(--text-main);">Update Profile Information</h4>
+          
+          <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="update_profile">
+            
+            <div class="d-flex flex-column flex-sm-row align-items-center gap-4 mb-4">
+              <!-- Profile picture display -->
+              <div class="text-center">
+                {% if user.profile.photo %}
+                  <img src="{{ user.profile.photo.url }}" alt="Profile Photo" class="profile-frame">
+                {% else %}
+                  <div class="profile-frame bg-primary text-white d-flex align-items-center justify-content-center fw-bold fs-1">
+                    {{ user.username|slice:":1"|upper }}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <div class="w-100">
+                <label for="{{ p_form.photo.id_for_label }}" class="form-label fw-500" style="color: var(--text-main);">Change Photo</label>
+                {{ p_form.photo }}
+                {% if p_form.photo.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in p_form.photo.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            
+            <div class="row g-3">
+              <!-- Username -->
+              <div class="col-md-6">
+                <label for="{{ u_form.username.id_for_label }}" class="form-label fw-500" style="color: var(--text-main);">Username</label>
+                {{ u_form.username }}
+                {% if u_form.username.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in u_form.username.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <!-- Email -->
+              <div class="col-md-6">
+                <label for="{{ u_form.email.id_for_label }}" class="form-label fw-500" style="color: var(--text-main);">Email Address</label>
+                {{ u_form.email }}
+                {% if u_form.email.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in u_form.email.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <!-- First Name -->
+              <div class="col-md-6">
+                <label for="{{ u_form.first_name.id_for_label }}" class="form-label fw-500" style="color: var(--text-main);">First Name</label>
+                {{ u_form.first_name }}
+                {% if u_form.first_name.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in u_form.first_name.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <!-- Last Name -->
+              <div class="col-md-6">
+                <label for="{{ u_form.last_name.id_for_label }}" class="form-label fw-500" style="color: var(--text-main);">Last Name</label>
+                {{ u_form.last_name }}
+                {% if u_form.last_name.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in u_form.last_name.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <!-- Phone -->
+              <div class="col-md-12">
+                <label for="{{ p_form.phone_number.id_for_label }}" class="form-label fw-500" style="color: var(--text-main);">Phone Number</label>
+                {{ p_form.phone_number }}
+                {% if p_form.phone_number.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in p_form.phone_number.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            
+            <button type="submit" class="btn btn-primary-custom px-4 mt-4 fw-bold">
+              Update Profile
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Right Column: Change Password -->
+    <div class="col-lg-4">
+      <div class="card card-custom border-0 p-4 shadow-sm">
+        <div class="card-body">
+          <h4 class="fw-bold mb-4" style="color: var(--text-main);">Security Settings</h4>
+          <p class="text-muted small">Update your password to keep your account secure.</p>
+          
+          <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="change_password">
+            
+            <div class="mb-3">
+              <label for="old_password" class="form-label fw-500" style="color: var(--text-main);">Current Password</label>
+              <input type="password" name="old_password" id="old_password" class="form-control" placeholder="Enter current password" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="new_password" class="form-label fw-500" style="color: var(--text-main);">New Password</label>
+              <input type="password" name="new_password" id="new_password" class="form-control" placeholder="Minimum 8 characters" minlength="8" required>
+            </div>
+            
+            <div class="mb-3">
+              <label for="confirm_password" class="form-label fw-500" style="color: var(--text-main);">Confirm New Password</label>
+              <input type="password" name="confirm_password" id="confirm_password" class="form-control" placeholder="Re-enter new password" minlength="8" required>
+            </div>
+            
+            <button type="submit" class="btn btn-secondary-custom w-100 mt-3 fw-bold">
+              Change Password
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

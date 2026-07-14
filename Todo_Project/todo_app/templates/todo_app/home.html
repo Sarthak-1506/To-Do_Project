@@ -1,0 +1,79 @@
+{% extends 'todo_app/base.html' %}
+{% load static %}
+
+{% block title %}Home | TaskFlow To-Do System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-gradient d-flex align-items-center">
+  <div class="container text-center py-5 animate-fade-in">
+    <h1 class="display-3 fw-bold mb-4" style="color: var(--text-main);">
+      Master Your Day with <span class="text-primary">TaskFlow</span>
+    </h1>
+    <p class="lead text-muted mx-auto mb-5" style="max-width: 600px;">
+      A modern, elegant, and lightning-fast to-do management system designed to streamline your productivity and keep you organized, dark or light.
+    </p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="{% url 'register' %}" class="btn btn-primary-custom btn-lg">Get Started Free</a>
+      <a href="#about" class="btn btn-secondary-custom btn-lg">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5">
+  <div class="container py-5">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold display-5 mb-3" style="color: var(--text-main);">Why TaskFlow?</h2>
+      <p class="text-muted mx-auto" style="max-width: 500px;">Features crafted to deliver an exceptional productivity experience.</p>
+    </div>
+    
+    <div class="row g-4 justify-content-center">
+      <!-- Card 1 -->
+      <div class="col-md-4">
+        <div class="card card-custom h-100 p-4 border-0">
+          <div class="card-body text-center">
+            <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-inline-flex align-items-center justify-content-center mb-4" style="width: 60px; height: 60px;">
+              <i class="bi bi-clock-history fs-3"></i>
+            </div>
+            <h4 class="card-title fw-bold mb-3" style="color: var(--text-main);">Smart Dashboard</h4>
+            <p class="card-text text-muted">
+              Get immediate insights into total, completed, pending, and overdue tasks with live visual progress tracking.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 2 -->
+      <div class="col-md-4">
+        <div class="card card-custom h-100 p-4 border-0">
+          <div class="card-body text-center">
+            <div class="rounded-circle bg-success bg-opacity-10 text-success d-inline-flex align-items-center justify-content-center mb-4" style="width: 60px; height: 60px;">
+              <i class="bi bi-sliders fs-3"></i>
+            </div>
+            <h4 class="card-title fw-bold mb-3" style="color: var(--text-main);">Filters & Search</h4>
+            <p class="card-text text-muted">
+              Sort and search through tasks dynamically by category, priority level, status, or date seamlessly.
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="col-md-4">
+        <div class="card card-custom h-100 p-4 border-0">
+          <div class="card-body text-center">
+            <div class="rounded-circle bg-warning bg-opacity-10 text-warning d-inline-flex align-items-center justify-content-center mb-4" style="width: 60px; height: 60px;">
+              <i class="bi bi-moon-stars fs-3"></i>
+            </div>
+            <h4 class="card-title fw-bold mb-3" style="color: var(--text-main);">Full Customization</h4>
+            <p class="card-text text-muted">
+              Enjoy custom profile management, image upload, phone numbers, and beautiful dark mode styling.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,108 @@
+{% extends 'todo_app/base.html' %}
+
+{% block title %}Add Task | TaskFlow{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-7">
+      <div class="card card-custom border-0 p-4 shadow">
+        <div class="card-body">
+          <div class="d-flex align-items-center gap-2 mb-4">
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary border-0 p-2 d-flex align-items-center justify-content-center rounded-circle" style="width: 40px; height: 40px;" title="Back to Dashboard">
+              <i class="bi bi-arrow-left fs-5"></i>
+            </a>
+            <h2 class="fw-bold mb-0" style="color: var(--text-main);">New Task</h2>
+          </div>
+          
+          <form id="task-form" data-action="add" method="POST" novalidate>
+            {% csrf_token %}
+            
+            <!-- Title Field -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between">
+                <label for="id_title" class="form-label fw-500" style="color: var(--text-main);">Task Title</label>
+                <small id="title-counter" class="text-muted">0 / 100</small>
+              </div>
+              {{ form.title }}
+              {% if form.title.errors %}
+                <div class="invalid-feedback d-block">
+                  {% for error in form.title.errors %}
+                    {{ error }}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+            
+            <!-- Description Field -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between">
+                <label for="id_description" class="form-label fw-500" style="color: var(--text-main);">Description</label>
+                <small id="description-counter" class="text-muted">0 / 500</small>
+              </div>
+              {{ form.description }}
+              {% if form.description.errors %}
+                <div class="invalid-feedback d-block">
+                  {% for error in form.description.errors %}
+                    {{ error }}
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+            
+            <div class="row g-3">
+              <!-- Priority -->
+              <div class="col-md-6">
+                <label for="id_priority" class="form-label fw-500" style="color: var(--text-main);">Priority</label>
+                {{ form.priority }}
+                {% if form.priority.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in form.priority.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <!-- Category -->
+              <div class="col-md-6">
+                <label for="id_category" class="form-label fw-500" style="color: var(--text-main);">Category</label>
+                {{ form.category }}
+                {% if form.category.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in form.category.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+              
+              <!-- Due Date -->
+              <div class="col-md-12">
+                <label for="id_due_date" class="form-label fw-500" style="color: var(--text-main);">Due Date</label>
+                {{ form.due_date }}
+                <div id="date-feedback" class="invalid-feedback text-danger" style="display: none;"></div>
+                {% if form.due_date.errors %}
+                  <div class="invalid-feedback d-block">
+                    {% for error in form.due_date.errors %}
+                      {{ error }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            </div>
+            
+            <!-- Action buttons -->
+            <div class="d-flex justify-content-end gap-2 mt-4">
+              <a href="{% url 'dashboard' %}" class="btn btn-secondary-custom">Cancel</a>
+              <button type="submit" id="submit-task-btn" class="btn btn-primary-custom px-4 fw-bold">
+                Save Task
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
